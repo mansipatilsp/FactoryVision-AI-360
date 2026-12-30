@@ -1,0 +1,88 @@
+{
+  "dataset": "AI4I 2020 Predictive Maintenance Dataset (UCI #601)",
+  "source_note": "Published synthetic industrial milling dataset reflecting realistic failure modes.",
+  "generated_at": "2026-12-30T11:01:01.504937+00:00",
+  "shape": {
+    "rows": 10000,
+    "columns": 14
+  },
+  "columns": [
+    "UDI",
+    "Product ID",
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Machine failure",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "duplicate_rows": 0,
+  "total_missing_cells": 0,
+  "machine_type_counts": {
+    "L": 6000,
+    "M": 2997,
+    "H": 1003
+  },
+  "target_distribution": {
+    "healthy_0": 9661,
+    "failure_1": 339,
+    "failure_rate_percent": 3.39
+  },
+  "failure_mode_counts_eda_only_dropped_from_training": {
+    "TWF": 46,
+    "HDF": 115,
+    "PWF": 95,
+    "OSF": 98,
+    "RNF": 19
+  },
+  "numeric_summary": {
+    "Air temperature [K]": {
+      "mean": 300.005,
+      "std": 2.0,
+      "min": 295.3,
+      "median": 300.1,
+      "max": 304.5
+    },
+    "Process temperature [K]": {
+      "mean": 310.006,
+      "std": 1.484,
+      "min": 305.7,
+      "median": 310.1,
+      "max": 313.8
+    },
+    "Rotational speed [rpm]": {
+      "mean": 1538.776,
+      "std": 179.284,
+      "min": 1168.0,
+      "median": 1503.0,
+      "max": 2886.0
+    },
+    "Torque [Nm]": {
+      "mean": 39.987,
+      "std": 9.969,
+      "min": 3.8,
+      "median": 40.1,
+      "max": 76.6
+    },
+    "Tool wear [min]": {
+      "mean": 107.951,
+      "std": 63.654,
+      "min": 0.0,
+      "median": 108.0,
+      "max": 253.0
+    }
+  },
+  "pearson_correlation_with_machine_failure": {
+    "Air temperature [K]": 0.0826,
+    "Process temperature [K]": 0.0359,
+    "Rotational speed [rpm]": -0.0442,
+    "Torque [Nm]": 0.1913,
+    "Tool wear [min]": 0.1054
+  }
+}

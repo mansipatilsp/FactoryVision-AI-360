@@ -1,0 +1,61 @@
+{
+  "dataset": "SECOM Manufacturing Dataset (UCI #179)",
+  "source_note": "Real semiconductor manufacturing sensor dataset used as a transferable industrial quality-prediction benchmark \u2014 NOT automobile-specific data.",
+  "generated_at": "2026-12-30T11:01:01.921962+00:00",
+  "shape": {
+    "rows": 1567,
+    "features": 590
+  },
+  "total_missing_cells": 41951,
+  "overall_missing_percent": 4.54,
+  "features_over_40pct_missing": 32,
+  "features_zero_variance": 116,
+  "top_10_missing_features": [
+    {
+      "feature": "sensor_157",
+      "missing_percent": 91.19
+    },
+    {
+      "feature": "sensor_292",
+      "missing_percent": 91.19
+    },
+    {
+      "feature": "sensor_293",
+      "missing_percent": 91.19
+    },
+    {
+      "feature": "sensor_158",
+      "missing_percent": 91.19
+    },
+    {
+      "feature": "sensor_492",
+      "missing_percent": 85.58
+    },
+    {
+      "feature": "sensor_358",
+      "missing_percent": 85.58
+    },
+    {
+      "feature": "sensor_220",
+      "missing_percent": 85.58
+    },
+    {
+      "feature": "sensor_85",
+      "missing_percent": 85.58
+    },
+    {
+      "feature": "sensor_517",
+      "missing_percent": 64.96
+    },
+    {
+      "feature": "sensor_518",
+      "missing_percent": 64.96
+    }
+  ],
+  "target_distribution": {
+    "pass_0": 1463,
+    "fail_1": 104,
+    "fail_rate_percent": 6.64
+  },
+  "duplicate_feature_rows": 0
+}

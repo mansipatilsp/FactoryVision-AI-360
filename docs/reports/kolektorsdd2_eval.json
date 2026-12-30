@@ -1,0 +1,56 @@
+{
+  "module": "defect_detection_ksdd2",
+  "dataset": "KolektorSDD2 (ViCoS Lab \u2014 general industrial surface defects)",
+  "dataset_note": "Official train/test split (not automotive-specific). License: CC BY-NC-SA 4.0.",
+  "evaluated_at": "2026-12-30T11:42:35.399187+00:00",
+  "train_total": 2331,
+  "train_defective": 246,
+  "test_total": 1004,
+  "test_defective": 110,
+  "features": 30,
+  "best_model": "Patch/Gradient RandomForest (balanced)",
+  "best_metrics": {
+    "model": "Patch/Gradient RandomForest (balanced)",
+    "accuracy": 0.9472,
+    "precision": 0.7822,
+    "recall": 0.7182,
+    "f1_score": 0.7488,
+    "roc_auc": 0.9112,
+    "confusion_matrix": {
+      "tn": 872,
+      "fp": 22,
+      "fn": 31,
+      "tp": 79
+    }
+  },
+  "comparison": [
+    {
+      "model": "Patch/Gradient LogisticRegression (balanced)",
+      "accuracy": 0.9004,
+      "precision": 0.5312,
+      "recall": 0.7727,
+      "f1_score": 0.6296,
+      "roc_auc": 0.902,
+      "confusion_matrix": {
+        "tn": 819,
+        "fp": 75,
+        "fn": 25,
+        "tp": 85
+      }
+    },
+    {
+      "model": "Patch/Gradient RandomForest (balanced)",
+      "accuracy": 0.9472,
+      "precision": 0.7822,
+      "recall": 0.7182,
+      "f1_score": 0.7488,
+      "roc_auc": 0.9112,
+      "confusion_matrix": {
+        "tn": 872,
+        "fp": 22,
+        "fn": 31,
+        "tp": 79
+      }
+    }
+  ]
+}

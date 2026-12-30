@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #050912;
+    color: #f1f5f9;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(34, 211, 238, 0.11), transparent 42%),
+      radial-gradient(circle at 85% 8%, rgba(59, 130, 246, 0.10), transparent 38%),
+      radial-gradient(circle at 50% 100%, rgba(14, 116, 144, 0.08), transparent 45%),
+      #050912;
+  }
+}
+
+@layer components {
+  .surface-panel {
+    @apply rounded-xl border border-slate-700/60 bg-navy-950/80 backdrop-blur-xl;
+    box-shadow:
+      0 20px 45px -24px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 rgba(148, 163, 184, 0.12);
+  }
+
+  .surface-subtle {
+    @apply rounded-lg border border-slate-700/50 bg-navy-900/60 backdrop-blur-md;
+  }
+
+  /* Subtle 3D tilt-lift micro-interaction for KPI & module cards */
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease, box-shadow 280ms ease;
+    will-change: transform;
+  }
+
+  .card-3d:hover {
+    transform: perspective(900px) rotateX(2.5deg) rotateY(-2deg) translateY(-4px);
+    border-color: rgba(34, 211, 238, 0.45);
+    box-shadow:
+      0 24px 50px -22px rgba(6, 182, 212, 0.25),
+      inset 0 1px 0 rgba(34, 211, 238, 0.22);
+  }
+}
+
+@keyframes scanSweep {
+  0%, 100% {
+    transform: translateY(-100%);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(100%);
+    opacity: 0.7;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 2.6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}

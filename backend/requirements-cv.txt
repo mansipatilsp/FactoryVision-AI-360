@@ -1,0 +1,13 @@
+# FactoryVision AI 360 — Phase 2 Computer Vision Dependencies
+# Install on top of requirements.txt when running local YOLO/OpenCV inference.
+# On MacBook Air M4 (8 GB RAM), pip installs Apple Silicon MPS-enabled PyTorch automatically.
+
+python-multipart>=0.0.12,<1.0.0
+pillow>=10.4.0,<12.0.0
+numpy>=1.26.0,<3.0.0
+opencv-python-headless>=4.10.0,<5.0.0
+ultralytics>=8.3.0,<9.0.0
+
+# Optional for desktop OpenCV webcam capture script (`scripts/capture_custom_images.py`):
+# Note: Use opencv-python (NOT headless) on macOS if you want the live cv2.imshow window.
+#   pip uninstall opencv-python-headless && pip install opencv-python

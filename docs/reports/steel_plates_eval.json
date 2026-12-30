@@ -1,0 +1,373 @@
+{
+  "module": "predictive_quality_multiclass",
+  "dataset": "Steel Plates Faults (UCI #198)",
+  "dataset_note": "Real industrial steel surface fault measurements (7 classes). Transferable benchmark \u2014 not automobile-specific.",
+  "trained_at": "2026-12-30T11:40:18.926419+00:00",
+  "rows": 1941,
+  "features": 27,
+  "missing_values": 0,
+  "classes": [
+    "Pastry",
+    "Z_Scratch",
+    "K_Scatch",
+    "Stains",
+    "Dirtiness",
+    "Bumps",
+    "Other_Faults"
+  ],
+  "class_distribution": {
+    "Pastry": 158,
+    "Z_Scratch": 190,
+    "K_Scatch": 391,
+    "Stains": 72,
+    "Dirtiness": 55,
+    "Bumps": 402,
+    "Other_Faults": 673
+  },
+  "train_rows": 1552,
+  "test_rows": 389,
+  "best_model": "Random Forest (balanced)",
+  "best_metrics": {
+    "model": "Random Forest (balanced)",
+    "accuracy": 0.7969,
+    "macro_f1": 0.8195,
+    "weighted_f1": 0.7976,
+    "confusion_matrix": [
+      [
+        26,
+        1,
+        0,
+        0,
+        0,
+        3,
+        2
+      ],
+      [
+        0,
+        36,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        74,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        13,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        9,
+        1,
+        1
+      ],
+      [
+        5,
+        1,
+        0,
+        0,
+        0,
+        63,
+        12
+      ],
+      [
+        14,
+        4,
+        2,
+        0,
+        3,
+        23,
+        89
+      ]
+    ]
+  },
+  "comparison": [
+    {
+      "model": "Logistic Regression (balanced)",
+      "accuracy": 0.653,
+      "macro_f1": 0.6602,
+      "weighted_f1": 0.6397,
+      "confusion_matrix": [
+        [
+          24,
+          2,
+          0,
+          0,
+          2,
+          3,
+          1
+        ],
+        [
+          0,
+          35,
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          75,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          3
+        ],
+        [
+          6,
+          5,
+          3,
+          0,
+          3,
+          53,
+          11
+        ],
+        [
+          24,
+          12,
+          7,
+          2,
+          15,
+          29,
+          46
+        ]
+      ]
+    },
+    {
+      "model": "Random Forest (balanced)",
+      "accuracy": 0.7969,
+      "macro_f1": 0.8195,
+      "weighted_f1": 0.7976,
+      "confusion_matrix": [
+        [
+          26,
+          1,
+          0,
+          0,
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          36,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          74,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9,
+          1,
+          1
+        ],
+        [
+          5,
+          1,
+          0,
+          0,
+          0,
+          63,
+          12
+        ],
+        [
+          14,
+          4,
+          2,
+          0,
+          3,
+          23,
+          89
+        ]
+      ]
+    },
+    {
+      "model": "XGBoost (multi:softprob)",
+      "accuracy": 0.8046,
+      "macro_f1": 0.8075,
+      "weighted_f1": 0.8048,
+      "confusion_matrix": [
+        [
+          21,
+          1,
+          0,
+          0,
+          0,
+          2,
+          8
+        ],
+        [
+          0,
+          36,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          75,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          7,
+          1,
+          3
+        ],
+        [
+          3,
+          2,
+          0,
+          0,
+          0,
+          55,
+          21
+        ],
+        [
+          9,
+          0,
+          1,
+          0,
+          3,
+          16,
+          106
+        ]
+      ]
+    }
+  ],
+  "per_class_report": {
+    "Pastry": {
+      "precision": 0.5777777777777777,
+      "recall": 0.8125,
+      "f1-score": 0.6753246753246753,
+      "support": 32.0
+    },
+    "Z_Scratch": {
+      "precision": 0.8571428571428571,
+      "recall": 0.9473684210526315,
+      "f1-score": 0.9,
+      "support": 38.0
+    },
+    "K_Scatch": {
+      "precision": 0.961038961038961,
+      "recall": 0.9487179487179487,
+      "f1-score": 0.9548387096774194,
+      "support": 78.0
+    },
+    "Stains": {
+      "precision": 1.0,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.9629629629629629,
+      "support": 14.0
+    },
+    "Dirtiness": {
+      "precision": 0.75,
+      "recall": 0.8181818181818182,
+      "f1-score": 0.782608695652174,
+      "support": 11.0
+    },
+    "Bumps": {
+      "precision": 0.6847826086956522,
+      "recall": 0.7777777777777778,
+      "f1-score": 0.7283236994219653,
+      "support": 81.0
+    },
+    "Other_Faults": {
+      "precision": 0.8240740740740741,
+      "recall": 0.6592592592592592,
+      "f1-score": 0.7325102880658436,
+      "support": 135.0
+    },
+    "accuracy": 0.7969151670951157,
+    "macro avg": {
+      "precision": 0.8078308969613318,
+      "recall": 0.8417680933658377,
+      "f1-score": 0.8195098615864344,
+      "support": 389.0
+    },
+    "weighted avg": {
+      "precision": 0.8097397113771317,
+      "recall": 0.7969151670951157,
+      "f1-score": 0.7975863615448632,
+      "support": 389.0
+    }
+  }
+}

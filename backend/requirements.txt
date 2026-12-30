@@ -1,0 +1,15 @@
+# FactoryVision AI 360 — Phase 1 Backend Dependencies
+# Intentionally kept lightweight for MacBook Air M4 (8 GB RAM).
+# Heavy CV/ML packages (opencv-python, ultralytics, scikit-learn, xgboost)
+# and DB packages (sqlalchemy, alembic, psycopg) are added in Phases 2–5.
+
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0
+psutil>=6.1.0,<7.0.0
+
+# Testing & HTTP client
+pytest>=8.3.0,<9.0.0
+httpx>=0.27.0,<1.0.0

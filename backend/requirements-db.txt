@@ -1,0 +1,6 @@
+# FactoryVision AI 360 — Phase 5 Database Dependencies
+# Works with PostgreSQL (production/Docker) and SQLite (zero-Docker local dev/tests).
+
+sqlalchemy>=2.0.36,<3.0.0
+alembic>=1.14.0,<2.0.0
+psycopg[binary]>=3.2.3,<4.0.0

@@ -1,0 +1,100 @@
+{
+  "module": "predictive_maintenance_hydraulic",
+  "dataset": "Condition Monitoring of Hydraulic Systems (UCI #447)",
+  "dataset_note": "Real multi-rate hydraulic test-rig sensor data (pressure, flow, temp, vibration, power). Industrial benchmark \u2014 not automotive factory line data.",
+  "evaluated_at": "2026-12-30T11:40:39.948170+00:00",
+  "cycles": 2205,
+  "summary_features": 68,
+  "targets": {
+    "cooler_condition": {
+      "classes": [
+        3,
+        20,
+        100
+      ],
+      "best_model": "Logistic Regression (balanced)",
+      "best_accuracy": 1.0,
+      "best_macro_f1": 1.0,
+      "comparison": [
+        {
+          "model": "Logistic Regression (balanced)",
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        {
+          "model": "Random Forest (balanced)",
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        }
+      ]
+    },
+    "valve_condition": {
+      "classes": [
+        73,
+        80,
+        90,
+        100
+      ],
+      "best_model": "Random Forest (balanced)",
+      "best_accuracy": 0.9728,
+      "best_macro_f1": 0.9671,
+      "comparison": [
+        {
+          "model": "Logistic Regression (balanced)",
+          "accuracy": 0.9025,
+          "macro_f1": 0.8878
+        },
+        {
+          "model": "Random Forest (balanced)",
+          "accuracy": 0.9728,
+          "macro_f1": 0.9671
+        }
+      ]
+    },
+    "internal_pump_leakage": {
+      "classes": [
+        0,
+        1,
+        2
+      ],
+      "best_model": "Random Forest (balanced)",
+      "best_accuracy": 0.9955,
+      "best_macro_f1": 0.9943,
+      "comparison": [
+        {
+          "model": "Logistic Regression (balanced)",
+          "accuracy": 0.9909,
+          "macro_f1": 0.9875
+        },
+        {
+          "model": "Random Forest (balanced)",
+          "accuracy": 0.9955,
+          "macro_f1": 0.9943
+        }
+      ]
+    },
+    "hydraulic_accumulator": {
+      "classes": [
+        90,
+        100,
+        115,
+        130
+      ],
+      "best_model": "Random Forest (balanced)",
+      "best_accuracy": 0.9819,
+      "best_macro_f1": 0.979,
+      "comparison": [
+        {
+          "model": "Logistic Regression (balanced)",
+          "accuracy": 0.8571,
+          "macro_f1": 0.8361
+        },
+        {
+          "model": "Random Forest (balanced)",
+          "accuracy": 0.9819,
+          "macro_f1": 0.979
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# FactoryVision AI 360 — Phase 7 Authentication Dependencies
+# Password hashing uses Python stdlib `hashlib.scrypt` (zero native bcrypt build issues on Apple Silicon).
+
+PyJWT>=2.9.0,<3.0.0

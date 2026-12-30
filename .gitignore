@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/.venv/
+backend/venv/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+*.pem
+*.key
+
+# Large Datasets (keep folder structure and READMEs only)
+datasets/**/*
+!datasets/**/
+!datasets/README.md
+!datasets/**/.gitkeep
+!datasets/**/README.md
+
+# Trained Model Weights (keep folder structure only)
+models/**/*
+!models/**/
+!models/**/.gitkeep
+!models/**/README.md
+*.pt
+*.pth
+*.onnx
+*.engine
+*.joblib
+*.pkl
+*.h5
+
+# Generated Runtime / Inspection Artifacts
+backend/storage/
+uploads/
+inspections/
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

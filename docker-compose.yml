@@ -1,0 +1,26 @@
+# PostgreSQL service reserved for Phase 5 (Database & Persistence).
+# Do NOT start this until Phase 5 to conserve RAM on 8 GB machines.
+# Usage in Phase 5:
+#   docker compose up -d postgres
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: factoryvision-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-factoryvision}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-factoryvision_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-factoryvision_db}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - factoryvision_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-factoryvision} -d ${POSTGRES_DB:-factoryvision_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  factoryvision_pgdata:

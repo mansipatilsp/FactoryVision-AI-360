@@ -1,0 +1,138 @@
+{
+  "module": "predictive_quality",
+  "dataset": "SECOM Manufacturing Dataset (UCI #179)",
+  "dataset_note": "IMPORTANT: SECOM is a semiconductor manufacturing dataset used here as a transferable industrial quality-prediction benchmark \u2014 NOT automobile-specific data.",
+  "trained_at": "2026-12-30T10:57:03.698576+00:00",
+  "train_rows": 1253,
+  "test_rows": 314,
+  "scale_pos_weight": 14.1,
+  "selected_k_features": 40,
+  "eda": {
+    "rows": 1567,
+    "raw_features": 590,
+    "total_missing_cells": 41951,
+    "missing_percent": 4.54,
+    "positive_fails": 104,
+    "fail_rate_percent": 6.64,
+    "features_after_missing_filter": 558
+  },
+  "best_model": "Logistic Regression (Baseline)",
+  "best_metrics": {
+    "model": "Logistic Regression (Baseline)",
+    "accuracy": 0.7389,
+    "precision": 0.1494,
+    "recall": 0.619,
+    "f1_score": 0.2407,
+    "roc_auc": 0.7497,
+    "confusion_matrix": {
+      "tn": 219,
+      "fp": 74,
+      "fn": 8,
+      "tp": 13
+    }
+  },
+  "comparison": [
+    {
+      "model": "Logistic Regression (Baseline)",
+      "accuracy": 0.7389,
+      "precision": 0.1494,
+      "recall": 0.619,
+      "f1_score": 0.2407,
+      "roc_auc": 0.7497,
+      "confusion_matrix": {
+        "tn": 219,
+        "fp": 74,
+        "fn": 8,
+        "tp": 13
+      }
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9076,
+      "precision": 0.1,
+      "recall": 0.0476,
+      "f1_score": 0.0645,
+      "roc_auc": 0.7496,
+      "confusion_matrix": {
+        "tn": 284,
+        "fp": 9,
+        "fn": 20,
+        "tp": 1
+      }
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.9013,
+      "precision": 0.0833,
+      "recall": 0.0476,
+      "f1_score": 0.0606,
+      "roc_auc": 0.7024,
+      "confusion_matrix": {
+        "tn": 282,
+        "fp": 11,
+        "fn": 20,
+        "tp": 1
+      }
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "sensor_436",
+      "importance": 0.0821
+    },
+    {
+      "feature": "sensor_121",
+      "importance": 0.073
+    },
+    {
+      "feature": "sensor_64",
+      "importance": 0.0689
+    },
+    {
+      "feature": "sensor_21",
+      "importance": 0.0577
+    },
+    {
+      "feature": "sensor_59",
+      "importance": 0.0576
+    },
+    {
+      "feature": "sensor_129",
+      "importance": 0.055
+    },
+    {
+      "feature": "sensor_431",
+      "importance": 0.0504
+    },
+    {
+      "feature": "sensor_348",
+      "importance": 0.048
+    },
+    {
+      "feature": "sensor_65",
+      "importance": 0.0453
+    },
+    {
+      "feature": "sensor_124",
+      "importance": 0.0424
+    },
+    {
+      "feature": "sensor_210",
+      "importance": 0.0338
+    },
+    {
+      "feature": "sensor_455",
+      "importance": 0.0316
+    }
+  ],
+  "top_input_sensors": [
+    "sensor_436",
+    "sensor_121",
+    "sensor_64",
+    "sensor_21",
+    "sensor_59",
+    "sensor_129",
+    "sensor_431",
+    "sensor_348"
+  ]
+}
