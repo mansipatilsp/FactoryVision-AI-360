@@ -1,7 +1,15 @@
-# PostgreSQL service reserved for Phase 5 (Database & Persistence).
-# Do NOT start this until Phase 5 to conserve RAM on 8 GB machines.
-# Usage in Phase 5:
-#   docker compose up -d postgres
+# FactoryVision AI 360 — Full-Stack Docker Compose
+# Starts PostgreSQL 16 + FastAPI Backend + React/3D Digital Twin Frontend (via Nginx)
+#
+# Quick start:
+#   docker compose up --build
+#
+# Then open:
+#   Frontend (3D Digital Twin & Dashboards): http://localhost:8080
+#   Backend API Docs (Swagger):              http://localhost:8080/docs
+#   Direct Backend Health:                   http://localhost:8000/api/health
+#
+# For production, ALWAYS set strong POSTGRES_PASSWORD and SECRET_KEY in your .env file.
 
 services:
   postgres:
@@ -22,5 +30,41 @@ services:
       timeout: 5s
       retries: 5
 
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: factoryvision-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      DEBUG: ${DEBUG:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-factoryvision}:${POSTGRES_PASSWORD:-factoryvision_dev}@postgres:5432/${POSTGRES_DB:-factoryvision_db}
+      SECRET_KEY: ${SECRET_KEY:-change_this_to_a_random_32_byte_hex_secret_before_public_deploy}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173}
+      LOW_RAM_MODE: ${LOW_RAM_MODE:-true}
+      MAX_IMAGE_SIZE: ${MAX_IMAGE_SIZE:-640}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - factoryvision_storage:/app/backend/storage
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: factoryvision-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
 volumes:
   factoryvision_pgdata:
+  factoryvision_storage:

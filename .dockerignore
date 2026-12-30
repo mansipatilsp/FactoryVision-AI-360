@@ -1,0 +1,21 @@
+# Exclude local virtualenvs, caches, secrets, and raw datasets from Docker build context
+.git
+.env
+.env.*
+!.env.example
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+**/*.tsbuildinfo
+**/*.log
+.DS_Store
+
+# Large raw datasets & runtime storage
+datasets/defect_detection/kolektorsdd/raw
+datasets/defect_detection/kolektorsdd/processed
+datasets/defect_detection/kolektorsdd2/raw
+datasets/predictive_maintenance/hydraulic_raw
+backend/storage/
